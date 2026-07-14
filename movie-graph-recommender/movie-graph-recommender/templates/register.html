@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daftar — CineGraph</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,500;0,700;0,800;1,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="bg-glow bg-glow-1"></div>
+<div class="bg-glow bg-glow-2"></div>
+
+<main class="auth-page">
+  <div class="auth-card card">
+    <div class="perf-strip"></div>
+
+    <div class="auth-header">
+      <span class="brand-icon">🎞️</span>
+      <h1>Cine<em>Graph</em></h1>
+      <p class="mono">G(V, E) — Rekomendasi Film Berbasis Teori Graf</p>
+    </div>
+
+    <span class="eyebrow auth-eyebrow">Vertex Pengguna Baru</span>
+    <h2 class="auth-title">Buat Akun</h2>
+    <p class="auth-sub">Daftar dulu sebelum menelusuri graf rekomendasi film.</p>
+
+    {% if error %}
+    <div class="banner banner-error">⚠ {{ error }}</div>
+    {% endif %}
+
+    <form method="POST" class="auth-form" autocomplete="off">
+      <div class="field">
+        <label for="username">Username</label>
+        <input type="text" id="username" name="username" required autofocus minlength="3"
+               value="{{ username_value or '' }}" placeholder="mis. rizky_dev">
+      </div>
+      <div class="field">
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" required minlength="6" placeholder="Minimal 6 karakter">
+      </div>
+      <div class="field">
+        <label for="confirm">Konfirmasi Password</label>
+        <input type="password" id="confirm" name="confirm" required minlength="6" placeholder="Ulangi password">
+      </div>
+      <button type="submit" class="btn btn-primary auth-submit">✦ Daftar Sekarang</button>
+    </form>
+
+    <p class="auth-footer-link">Sudah punya akun? <a href="{{ url_for('login') }}">Masuk di sini</a></p>
+
+    <div class="perf-strip perf-strip-bottom"></div>
+  </div>
+</main>
+
+</body>
+</html>
